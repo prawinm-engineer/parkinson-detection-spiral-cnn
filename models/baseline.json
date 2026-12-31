@@ -1,0 +1,20 @@
+{
+  "labels": [
+    "healthy",
+    "parkinson"
+  ],
+  "train": 72,
+  "test": 30,
+  "accuracy": 0.7333333333333333,
+  "balanced_accuracy": 0.7333333333333333,
+  "confusion_matrix": [
+    [
+      11,
+      4
+    ],
+    [
+      4,
+      11
+    ]
+  ]
+}

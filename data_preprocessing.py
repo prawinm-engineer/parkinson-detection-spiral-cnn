@@ -1,29 +1,32 @@
-"""
-Data preprocessing for Parkinson's disease screening
-using spiral drawing images
-"""
-
+"""Common image representation for both classifiers."""
 import numpy as np
-import cv2
+from PIL import Image
 
-def load_and_preprocess_image(image_path, img_size=(128, 128)):
-    """
-    Load a spiral image, resize, normalize, and expand dimensions.
+LABELS = ("healthy", "parkinson")
 
-    Parameters:
-        image_path (str): Path to spiral image
-        img_size (tuple): Target image size
 
-    Returns:
-        numpy.ndarray: Preprocessed image
-    """
+def prepare(image):
+    gray = image.convert("L").resize((128, 128), Image.Resampling.LANCZOS)
+    return np.asarray(gray, dtype=np.float32) / 255
 
-    image = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
-    if image is None:
-        return None
 
-    image = cv2.resize(image, img_size)
-    image = image.astype("float32") / 255.0
-    image = np.expand_dims(image, axis=-1)
+def load_split(path):
+    with np.load(path, allow_pickle=False) as archive:
+        images = archive["arr_0"]
+        labels = archive["arr_1"].astype(str).reshape(-1)
+    if len(images) != len(labels) or set(labels) != set(LABELS):
+        raise ValueError("Expected matching images and both dataset labels")
+    if images.dtype != np.uint8 or images.ndim != 4 or images.shape[-1] != 3:
+        raise ValueError("Expected uint8 BGR images")
+    x = np.stack([prepare(Image.fromarray(img[:, :, ::-1])) for img in images])
+    return x, (labels == LABELS[1]).astype(int)
 
-    return image
+
+def features(x):
+    return (1 - x).reshape(len(x), 16, 8, 16, 8).mean(axis=(2, 4)).reshape(len(x), 256)
+
+
+def check_overlap(train, test):
+    seen = {row.tobytes() for row in train}
+    if any(row.tobytes() in seen for row in test):
+        raise ValueError("Duplicate preprocessed image across splits")

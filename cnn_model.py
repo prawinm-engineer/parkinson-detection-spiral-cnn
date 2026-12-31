@@ -1,35 +1,19 @@
-"""
-CNN model for Parkinson's disease screening
-using spiral drawing images
-"""
+from tensorflow import keras
 
-import tensorflow as tf
 
-def build_cnn_model(input_shape=(128, 128, 1), num_classes=2):
-    """
-    Build and compile CNN model.
-    """
-
-    model = tf.keras.Sequential([
-        tf.keras.layers.Conv2D(32, (3, 3), activation="relu", input_shape=input_shape),
-        tf.keras.layers.MaxPooling2D(pool_size=(2, 2)),
-
-        tf.keras.layers.Conv2D(64, (3, 3), activation="relu"),
-        tf.keras.layers.MaxPooling2D(pool_size=(2, 2)),
-
-        tf.keras.layers.Conv2D(128, (3, 3), activation="relu"),
-        tf.keras.layers.MaxPooling2D(pool_size=(2, 2)),
-
-        tf.keras.layers.Flatten(),
-        tf.keras.layers.Dense(128, activation="relu"),
-        tf.keras.layers.Dropout(0.5),
-        tf.keras.layers.Dense(num_classes, activation="softmax")
+def build_cnn_model():
+    layers = keras.layers
+    model = keras.Sequential([
+        keras.Input((128, 128, 1)),
+        layers.RandomRotation(.05),
+        layers.Conv2D(16, 5, activation="relu"),
+        layers.MaxPooling2D(),
+        layers.Conv2D(32, 3, activation="relu"),
+        layers.MaxPooling2D(),
+        layers.Conv2D(64, 3, activation="relu"),
+        layers.GlobalAveragePooling2D(),
+        layers.Dropout(.3),
+        layers.Dense(1, activation="sigmoid"),
     ])
-
-    model.compile(
-        optimizer="adam",
-        loss="categorical_crossentropy",
-        metrics=["accuracy"]
-    )
-
+    model.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accuracy"])
     return model
