@@ -1,8 +1,8 @@
 # Parkinson’s spiral drawings · Image classification
 
-Can a simple measure of where ink falls on the page distinguish the two labels in a spiral drawing dataset? This project includes a transparent baseline and a convolutional neural network training pipeline alongside the original team experiments.
+This project classifies hand-drawn spirals using two approaches. A logistic regression model measures ink density across a grid, while a convolutional neural network learns features directly from the drawing.
 
-![Examples of the two dataset labels from the team notebook](team/assets/sample_images.png)
+![Examples of the two dataset labels from the experiment notebook](team/assets/sample_images.png)
 
 **72 training images · 30 test images · 22 correct predictions**  
 The included logistic regression model scored **73.3%** on the supplied test partition. This is an image classification exercise. Scores have no clinical interpretation.
@@ -62,18 +62,23 @@ python predict.py drawing.png --cnn
 
 The CNN reserves 20% of the training partition for stratified validation. It uses rotation augmentation, three convolutional layers, global average pooling and early stopping. The test partition is evaluated after training. Check `outputs/cnn.json` for that run’s metrics. CNN weights are not bundled.
 
-## Team project archive
+## CNN experiments
 
-The [original team repository](https://github.com/Rahul-2-specs/parkinsons-spiral-detection/tree/1dca5729788ba03d0e505f054578bccada3d3a34) by **Rahul-2-specs** is preserved under [team](team/README.md) with its [MIT notice](team/LICENSE). The source notebooks and figures document earlier experiments. Their validation plots use the test partition during training and should be read separately from the baseline above.
+The [experiment notes](team/README.md) cover the training workflow and results. These notebooks used the test partition for validation during training. Their learning curves and the independently evaluated baseline answer different questions.
 
 [Main notebook](team/notebooks/parkinsons_detection_main.ipynb) · [Kaggle notebook](team/notebooks/parkinsons_detection_kaggle.ipynb) · [Presentation](team/docs/Parkinson_Screening.pptx) · [Pipeline](team/assets/pipeline.jpg)
 
 | Training data | Learning curves |
 | --- | --- |
 | ![Class counts](team/assets/train_class_distribution.png) | ![Training curves](team/assets/training_accuracy_loss.png) |
-| **Team confusion matrix** | **Team predictions** |
-| ![Team confusion matrix](team/assets/confusion_matrix.png) | ![Team predictions](team/assets/prediction_examples.png) |
+| **CNN confusion matrix** | **CNN predictions** |
+| ![CNN confusion matrix](team/assets/confusion_matrix.png) | ![CNN predictions](team/assets/prediction_examples.png) |
 
-Dataset and base architecture credit belongs to [Yuvnish017](https://github.com/Yuvnish017/Parkinsons_Disease_Detection_using_Parkinsons_Spiral_Drawing). This repository does not distribute the training archives.
+Dataset and reference architecture by [Yuvnish017](https://github.com/Yuvnish017/Parkinsons_Disease_Detection_using_Parkinsons_Spiral_Drawing). This repository does not distribute the training archives.
 
-**Prawin M** · Biomedical Engineering · PSG College of Technology
+[License](LICENSE) · [Notebook license](team/LICENSE)
+
+---
+
+**[Prawin M](https://github.com/prawinm-engineer)** · Project co-developer and repository maintainer  
+Biomedical Engineering · PSG College of Technology
